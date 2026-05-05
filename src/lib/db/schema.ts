@@ -7,8 +7,6 @@ import {
 } from "drizzle-orm/neon";
 import { boolean, pgTable, text, timestamp, uuid } from "drizzle-orm/pg-core";
 
-export { usersSync } from "drizzle-orm/neon";
-
 export const notes = pgTable(
   "notes",
   {

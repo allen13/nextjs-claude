@@ -1,5 +1,6 @@
 "use client";
 
+import { SignedIn, SignedOut, UserButton } from "@neondatabase/auth-ui";
 import { Menu, Sparkles } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -20,6 +21,7 @@ const navLinks = [
   { href: "/about", label: "About" },
   { href: "/services", label: "Services" },
   { href: "/contact", label: "Contact" },
+  { href: "/notes", label: "Notes" },
 ];
 
 export function Navbar() {
@@ -62,15 +64,29 @@ export function Navbar() {
         </nav>
 
         <div className="ml-auto flex items-center gap-2">
-          <Link
-            href="/contact"
-            className={cn(
-              buttonVariants({ size: "sm" }),
-              "hidden sm:inline-flex",
-            )}
-          >
-            Get started
-          </Link>
+          <SignedOut>
+            <Link
+              href="/auth/sign-in"
+              className={cn(
+                buttonVariants({ variant: "ghost", size: "sm" }),
+                "hidden sm:inline-flex",
+              )}
+            >
+              Sign in
+            </Link>
+            <Link
+              href="/auth/sign-up"
+              className={cn(
+                buttonVariants({ size: "sm" }),
+                "hidden sm:inline-flex",
+              )}
+            >
+              Get started
+            </Link>
+          </SignedOut>
+          <SignedIn>
+            <UserButton size="icon" />
+          </SignedIn>
 
           <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
             <SheetTrigger

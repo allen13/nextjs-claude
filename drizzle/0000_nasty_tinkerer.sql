@@ -9,16 +9,6 @@ CREATE TABLE "notes" (
 );
 --> statement-breakpoint
 ALTER TABLE "notes" ENABLE ROW LEVEL SECURITY;--> statement-breakpoint
-CREATE TABLE "neon_auth"."users_sync" (
-	"raw_json" jsonb NOT NULL,
-	"id" text PRIMARY KEY NOT NULL,
-	"name" text,
-	"email" text,
-	"created_at" timestamp with time zone,
-	"deleted_at" timestamp with time zone,
-	"updated_at" timestamp with time zone
-);
---> statement-breakpoint
 CREATE POLICY "crud-authenticated-policy-select" ON "notes" AS PERMISSIVE FOR SELECT TO "authenticated" USING ("notes"."is_published" OR (select auth.user_id() = "notes"."user_id"));--> statement-breakpoint
 CREATE POLICY "crud-authenticated-policy-insert" ON "notes" AS PERMISSIVE FOR INSERT TO "authenticated" WITH CHECK ((select auth.user_id() = "notes"."user_id"));--> statement-breakpoint
 CREATE POLICY "crud-authenticated-policy-update" ON "notes" AS PERMISSIVE FOR UPDATE TO "authenticated" USING ((select auth.user_id() = "notes"."user_id")) WITH CHECK ((select auth.user_id() = "notes"."user_id"));--> statement-breakpoint
