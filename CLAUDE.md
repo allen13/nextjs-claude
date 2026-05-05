@@ -17,7 +17,15 @@ For Next.js docs, prefer `mcp__next-devtools__nextjs_docs` (lazy-loaded per quer
 - `bun dev` — start the dev server on http://localhost:3000
 - `bun run build` / `bun start` — production
 - `bun run lint` / `bun run format` — Biome
-- No test runner is configured (`bun test` runs against an empty suite).
+- `bun test` — runs against an empty suite by default (integration suite is opt-in via `RUN_INTEGRATION=1`).
+- `bun run test:integration` — runs the live-server integration suite (needs `bun dev` up).
+- `bun run db:generate` / `db:migrate` / `db:push` / `db:studio` — Drizzle workflow.
+
+## Multi-layer features
+
+For cross-layer feature work (schema + page + actions + UI), use `/feature <description>` — that spawns the `feature-router` subagent, which decomposes the work, delegates to `db-engineer` / `backend-engineer` / `frontend-engineer`, runs verification, and synthesizes. See `DESIGN.md` for the architecture and `.claude/agents/` for the definitions.
+
+For single-layer work, invoke a specialist directly via `Agent({subagent_type: "db-engineer" | "backend-engineer" | "frontend-engineer", ...})`. For single-file edits, questions, or trivial changes, the main agent handles directly — no router needed.
 
 ## Stack quick reference
 
