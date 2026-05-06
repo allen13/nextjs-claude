@@ -51,4 +51,16 @@ $ERRORS"
   fi
 fi
 
+# Stripe key safety check: warn if a live secret key is loaded outside production.
+# Reads .env.local directly (without exporting) — `grep -E '^STRIPE_SECRET_KEY='`.
+ENV_FILE="$PROJECT_DIR/.env.local"
+if [[ -f "$ENV_FILE" ]]; then
+  STRIPE_KEY_LINE=$(grep -E '^STRIPE_SECRET_KEY=' "$ENV_FILE" 2>/dev/null | head -1 || true)
+  if [[ -n "$STRIPE_KEY_LINE" ]] && printf '%s' "$STRIPE_KEY_LINE" | grep -q 'sk_live_'; then
+    CTX+="
+
+⚠️  WARNING: STRIPE_SECRET_KEY in .env.local appears to be a LIVE key (sk_live_*). This file is loaded by \`bun dev\` — any test interaction will hit production Stripe and move real money. Replace with a sk_test_* key from the Stripe dashboard's Test Mode toggle before continuing."
+  fi
+fi
+
 emit_ctx "$CTX"

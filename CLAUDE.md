@@ -23,9 +23,17 @@ For Next.js docs, prefer `mcp__next-devtools__nextjs_docs` (lazy-loaded per quer
 
 ## Multi-layer features
 
-For cross-layer feature work (schema + page + actions + UI), use `/feature <description>` — that spawns the `feature-router` subagent, which decomposes the work, delegates to `db-engineer` / `backend-engineer` / `frontend-engineer`, runs verification, and synthesizes. See `DESIGN.md` for the architecture and `.claude/agents/` for the definitions.
+For cross-layer feature work, use `/feature <description>` — that spawns the `feature-router` subagent, which decomposes the work, delegates to specialists, runs verification, and synthesizes. See `DESIGN.md` for the architecture and `.claude/agents/` for the definitions.
 
-For single-layer work, invoke a specialist directly via `Agent({subagent_type: "db-engineer" | "backend-engineer" | "frontend-engineer", ...})`. For single-file edits, questions, or trivial changes, the main agent handles directly — no router needed.
+Specialists available (invoke directly via `Agent({subagent_type: "<name>", ...})` for single-layer work):
+
+- `db-engineer` (Sonnet) — Drizzle schema, RLS, migrations, Data API client.
+- `backend-engineer` (Sonnet) — Routes, Server Actions, middleware, session/auth, integration tests.
+- `frontend-engineer` (Sonnet) — React 19 client + Tailwind v4 + shadcn + theming.
+- `payments-engineer` (Sonnet) — Stripe SDK, webhooks, idempotency, audit logging.
+- `security-reviewer` (Opus, read-only) — Auto-invoked by router on payments work; can be invoked directly for ad-hoc audits.
+
+For single-file edits, questions, or trivial changes, the main agent handles directly — no router needed.
 
 ## Stack quick reference
 
