@@ -5,7 +5,7 @@ import { Menu, Sparkles } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-
+import { CartDrawer } from "@/components/cart-drawer";
 import { Button, buttonVariants } from "@/components/ui/button";
 import {
   Sheet,
@@ -18,6 +18,7 @@ import { cn } from "@/lib/utils";
 
 const navLinks = [
   { href: "/", label: "Home" },
+  { href: "/shop", label: "Shop" },
   { href: "/about", label: "About" },
   { href: "/services", label: "Services" },
   { href: "/contact", label: "Contact" },
@@ -64,6 +65,7 @@ export function Navbar() {
         </nav>
 
         <div className="ml-auto flex items-center gap-2">
+          <CartDrawer />
           <SignedOut>
             <Link
               href="/auth/sign-in"
@@ -85,6 +87,20 @@ export function Navbar() {
             </Link>
           </SignedOut>
           <SignedIn>
+            <Link
+              href="/account/orders"
+              className={cn(
+                buttonVariants({
+                  variant: pathname.startsWith("/account/orders")
+                    ? "secondary"
+                    : "ghost",
+                  size: "sm",
+                }),
+                "hidden sm:inline-flex",
+              )}
+            >
+              Orders
+            </Link>
             <UserButton size="icon" />
           </SignedIn>
 

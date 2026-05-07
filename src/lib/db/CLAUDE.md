@@ -40,3 +40,20 @@ auto-loaded for anyone editing here.
 
 > Auth context comes via `requireSession()` — see `src/lib/auth/CLAUDE.md`
 > if you need to understand how the JWT gets into a Data API call.
+
+## Anonymous reads (Phase 0+ catalog convention)
+
+The `/shop` catalog page reads `products` via the server-side Drizzle
+client (admin `DATABASE_URL` connection) and filters `isActive=true`
+itself. This is a deliberate Phase 0 trade-off: we did not stand up an
+anonymous Data API client (`createAuthClient(..., { allowAnonymous: true
+})`), so unauthenticated visitors can't talk to PostgREST directly.
+
+The RLS policies on `products` still mirror this filter for both
+`authenticatedRole` and `anonymousRole` so we can switch to the Data API
+path later without schema changes.
+
+**Rule for future phases:** any user-scoped read (orders, audit log,
+etc.) MUST go through the Data API + RLS, not Drizzle. Drizzle-on-server
+is only for public/anonymous catalog data where the server already knows
+the filter.

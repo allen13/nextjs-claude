@@ -8,6 +8,27 @@
       "when": 1777993616034,
       "tag": "0000_nasty_tinkerer",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1778081704881,
+      "tag": "0001_known_expediter",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1778082977961,
+      "tag": "0002_grey_lady_bullseye",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1778083108983,
+      "tag": "0003_funny_gambit",
+      "breakpoints": true
     }
   ]
 }
